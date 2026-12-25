@@ -17,7 +17,7 @@ At 02:30 in London, from Monday to Friday, the job `payout-file`
 | Component | What it is for | Code |
 |---|---|---|
 | `payout-file` | The job above | [src/payouts/](src/payouts/), and [run.ts](src/payouts/run.ts) first |
-| `api` | merchant-app shows a business what it was paid: `GET /payouts?business=biz_…` | [src/api.ts](src/api.ts) |
+| `api` | merchant-app shows a business what it was paid, and what we owe it now: `GET /payouts?business=biz_…` | [src/api.ts](src/api.ts) |
 | `desk` | The page for Settlement: what went out today, what did not, and why | [src/desk.ts](src/desk.ts), [src/desk/](src/desk/) |
 
 ## Why nobody is paid twice

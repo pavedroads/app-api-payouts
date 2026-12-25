@@ -128,6 +128,11 @@ test('One of two runs stopped', async () => {
   assert.match(words, /The bank has it, and the ledger knows every payout\..+ Nothing is left behind/)
   assert.doesNotMatch(words, /pave app start/)
 
+  // It left something behind after the other one had ended: the file says so.
+  await query('update payouts set booked_at = null')
+  assert.match((await open()).words, /Not everything is done yet.+ not in the ledger yet: 1 payout of/)
+  await query('update payouts set booked_at = now()')
+
   // The same on a day without a payout. And a trouble that nobody has mended yet stays.
   await query(stopped, [BEFORE])
   assert.match((await open(`/days/${BEFORE}`)).words, /Nothing went out The run at \d\d:\d\d did not finish\. Another one did its work\./)

@@ -28,5 +28,14 @@ export const clockOn = (day: string, moment: Date) => {
   return its === day ? `at ${clock(moment)}` : `on ${longDay(its)}, at ${clock(moment)}`
 }
 
+/** The moment that somebody else wrote. Nothing when we can't read it. */
+export function momentIn(text: unknown): string | undefined {
+  try {
+    return typeof text === 'string' ? Temporal.Instant.from(text).toString() : undefined
+  } catch {
+    return undefined
+  }
+}
+
 /** A moment as our calls write it: 2026-12-28T02:31:00Z. */
 export const utc = (moment: Date) => moment.toISOString().replace(/\.\d+Z$/, 'Z')

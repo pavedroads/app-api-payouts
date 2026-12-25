@@ -266,8 +266,17 @@ test('There is no way to the bank', async t => {
 
 test('The figure of the day', async () => {
   await payOut(MONDAY)
-  assert.deepEqual(ledger.figures, [{ day: MONDAY, balance: 1_000_000 }], 'also when nobody had to be paid')
+  assert.deepEqual(ledger.figures.map(({ day, balance }) => ({ day, balance })), [{ day: MONDAY, balance: 1_000_000 }], 'also when nobody had to be paid')
+  assert.ok(Math.abs(Date.now() - Date.parse(ledger.figures[0].at!)) < 60_000, 'when the bank said it')
   ledger.owe(CAFE, 1230)
   await payOut(TUESDAY)
-  assert.deepEqual(ledger.figures.at(-1), { day: TUESDAY, balance: 998_770 })
+  assert.equal(ledger.figures.at(-1)!.balance, 998_770)
+})
+
+test('The bank names no moment', async () => {
+  for (const at of [undefined, 'just now', 1782]) {
+    bank.accidents = [{ on: '/balance', status: 200, body: { balance: 5, currency: 'GBP', at } }]
+    await payOut(MONDAY)
+    assert.deepEqual(ledger.figures.at(-1), { day: MONDAY, balance: 5 })
+  }
 })

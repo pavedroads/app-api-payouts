@@ -164,9 +164,14 @@ The job SHALL end well where there is no way to the bank, as in development. It 
 
 ### Requirement: The ledger hears what lies at the bank
 
-At the end of each run the job SHALL ask the bank how much lies there, and tell the ledger, so that somebody can compare the two.
+At the end of each run the job SHALL ask the bank how much lies there, and tell the ledger, with the moment at which the bank said it, so that somebody can compare the two.
 
 #### Scenario: The figure of the day
 
 - **WHEN** the job runs, also on a day on which nobody has to be paid
-- **THEN** the ledger has the figure of the bank for that day
+- **THEN** the ledger has the figure of the bank for that day, and when the bank said it
+
+#### Scenario: The bank names no moment
+
+- **WHEN** the bank gives its figure without a moment that we can read
+- **THEN** the ledger gets the figure without one, and the run ends well

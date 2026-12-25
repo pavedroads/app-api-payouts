@@ -16,6 +16,26 @@ What payouts tells other apps. Today only merchant-app may ask, and it shows the
 - **WHEN** merchant-app asks for its payouts
 - **THEN** it gets both, Tuesday first, and nothing of the flower shop
 
+### Requirement: It says what a business still gets
+
+Beside the payouts SHALL stand `owed`: what we owe this business now, in pence, after our fee and without what it was paid already. The ledger says it. `owed` SHALL be missing while the ledger does not say it, and while the bank has a payout of which we don't know yet whether the ledger counts it. The payouts come all the same, and no sum is better than a wrong one.
+
+#### Scenario: Corner Café earned £3.40 after its payout
+
+- **WHEN** merchant-app asks for the payouts of Corner Café
+- **THEN** it reads that we owe Corner Café 340 pence
+
+#### Scenario: The ledger does not say what we owe
+
+- **WHEN** the ledger is away, or its answer holds no sum that we can read
+- **THEN** merchant-app gets the payouts without `owed`
+
+#### Scenario: The ledger may not know a payout yet
+
+- **GIVEN** the bank has taken a file, and the job was stopped before it could write down that the ledger knows it too
+- **WHEN** merchant-app asks for the payouts of a business in it
+- **THEN** the payout stands in the list, and `owed` is missing until the next run
+
 ### Requirement: It never says too much
 
 A payout SHALL only show when the bank has the file. Money that still waits is on its way, and nobody should read that it came.
