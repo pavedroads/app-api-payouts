@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { after, beforeEach, test } from 'node:test'
 import { startDatabase } from './database.ts'
+import { CALLER_KEYS, passOf } from './passes.ts'
 import { start } from './start.ts'
 import { startWorld } from './world.ts'
 
@@ -17,7 +18,7 @@ patience.pauses = []
 
 const CAFE = 'biz_cornercafe000001', FLOWERS = 'biz_flowershop000002', BAKERY = 'biz_bakery0000000003'
 const TODAY = payoutDay(), BEFORE = Temporal.PlainDate.from(TODAY).subtract({ days: 7 }).toString()
-const { address } = await start({ after } as Parameters<typeof start>[0], 'desk')
+const { address } = await start({ after } as Parameters<typeof start>[0], 'desk', { CALLER_KEYS })
 
 async function open(path = '/', person = 'chloe-dubois') {
   const answer = await fetch(address + path, { headers: person ? { 'x-pavedroads-person': person } : {} })
@@ -39,7 +40,7 @@ test('Chloe looks in the morning', async () => {
   await payOut(TODAY)
   const { status, page, words, headers } = await open()
   assert.equal(status, 200)
-  assert.match(page, /Signed in as Chloe Dubois, Settlement/)
+  assert.match(page, /Signed in as Chloe Dubois</, 'only the name: the door does not say which team somebody is in')
   assert.match(words, /£992\.30 went out to 2 businesses/)
   assert.match(words, /biz_flowershop000002 £980\.00 Paid out_[a-z0-9]{16}/)
   assert.match(words, /1 business: too little to pay out/)
@@ -105,6 +106,40 @@ test('The bank has it, the ledger does not', async () => {
   assert.match((await open()).words, /£12\.30 went out to 1 business .* not in the ledger yet: 1 payout of .+ The ledger did not answer\. The next run tells the ledger/)
 })
 
+test('The file went out a day later', async () => {
+  ledger.owe(CAFE, 1230)
+  bank.accidents = [{ status: 503 }]
+  await assert.rejects(payOut(BEFORE))
+  assert.match((await open(`/days/${BEFORE}`)).words, /Nothing went out The run at \d\d:\d\d could not finish\. You read why below\./)
+
+  await payOut(TODAY)
+  const { words } = await open(`/days/${BEFORE}`)
+  assert.match(words, /£12\.30 went out to 1 business The bank has it, and the ledger knows every payout\./)
+  assert.match(words, /The bank took it on [A-Z][a-z]+, \d+ [A-Z][a-z]+ \d{4}, at \d\d:\d\d\..+ Nothing is left behind/)
+  assert.match((await open()).words, /Nobody had to be paid/)
+})
+
+test('One of two runs stopped', async () => {
+  ledger.owe(CAFE, 1230)
+  await payOut(TODAY)
+  const stopped = "insert into runs (day, started_at, ended_at, trouble) select $1, started_at, ended_at + interval '1 second', 'Another run made a file at the same moment.' from runs limit 1"
+  await query(stopped, [TODAY])
+  const { words } = await open()
+  assert.match(words, /The bank has it, and the ledger knows every payout\..+ Nothing is left behind/)
+  assert.doesNotMatch(words, /pave app start/)
+
+  // It left something behind after the other one had ended: the file says so.
+  await query('update payouts set booked_at = null')
+  assert.match((await open()).words, /Not everything is done yet.+ not in the ledger yet: 1 payout of/)
+  await query('update payouts set booked_at = now()')
+
+  // The same on a day without a payout. And a trouble that nobody has mended yet stays.
+  await query(stopped, [BEFORE])
+  assert.match((await open(`/days/${BEFORE}`)).words, /Nothing went out The run at \d\d:\d\d did not finish\. Another one did its work\./)
+  await query("insert into runs (day, started_at, ended_at, trouble) values ($1, now() + interval '1 minute', now() + interval '2 minutes', 'The ledger did not answer.')", [TODAY])
+  assert.match((await open()).words, /Not everything is done yet.+ did not finish The ledger did not answer\. The next run goes on from there\./)
+})
+
 test('Chloe wants the file', async () => {
   ledger.owe(CAFE, 1230)
   await payOut(TODAY)
@@ -137,4 +172,8 @@ test('Somebody comes another way', async () => {
     assert.match(page, /Nobody is signed in/)
     assert.ok(!page.includes(CAFE))
   }
+  // An app of ours that writes the name of a person into its call is still an app.
+  const answer = await fetch(address, { headers: { authorization: passOf('merchant-app'), 'x-pavedroads-person': 'chloe-dubois' } })
+  assert.equal(answer.status, 401)
+  assert.ok(!(await answer.text()).includes(CAFE))
 })

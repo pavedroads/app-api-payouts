@@ -1,5 +1,5 @@
 // The pages of the desk: one for each day, one for an address that leads nowhere, and one for whoever did not sign in.
-import { clock, longDay } from '../payouts/day.ts'
+import { clockOn, longDay } from '../payouts/day.ts'
 import { pounds } from '../payouts/money.ts'
 import { html } from '../platform/page.ts'
 import type { SeenDay, SeenFile, SeenPayout } from './seen.ts'
@@ -47,8 +47,8 @@ export const nobodyPage = () => frame('Nobody is signed in', undefined, html`
   <p class="text">This page is for the team Settlement. Open it at the address that the portal shows for payouts. It asks you to sign in.</p>`)
 
 function stateOf(file: SeenFile): string {
-  if (file.refusedAt) return `The bank refused it at ${clock(file.refusedAt)}.`
-  return file.takenAt ? `The bank took it at ${clock(file.takenAt)}.` : 'The bank does not have it yet.'
+  if (file.refusedAt) return `The bank refused it ${clockOn(file.day, file.refusedAt)}.`
+  return file.takenAt ? `The bank took it ${clockOn(file.day, file.takenAt)}.` : 'The bank does not have it yet.'
 }
 
 /** chloe-dubois as "Chloe Dubois". */
@@ -63,7 +63,7 @@ const frame = (title: string, person: string | undefined, content: unknown): str
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><a href="/">Payouts</a>${person && html`<p>Signed in as ${fullName(person)}, Settlement</p>`}</header>
+<header><a href="/">Payouts</a>${person && html`<p>Signed in as ${fullName(person)}</p>`}</header>
 <main>${content}</main>
 <footer>All times are London time. The company, the businesses and the bank are invented.</footer>
 </body>

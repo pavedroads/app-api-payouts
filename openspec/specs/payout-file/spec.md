@@ -28,14 +28,15 @@ A payout SHALL start at £1. Below that the money waits until it is enough.
 - **THEN** only the flower shop is paid
 - **AND** the café is paid on the day on which it has £1 too
 
-### Requirement: The day is a workday in London
+### Requirement: The day is the day in London
 
-A payout SHALL count for the day in London on which it goes out, and at the weekend for the Monday after.
+A payout SHALL count for the day in London on which it goes out. The clock starts the job on workdays only, but somebody may start it by hand on any day.
 
 #### Scenario: Money of the weekend
 
-- **WHEN** somebody starts the job on a Saturday or a Sunday
-- **THEN** its payouts count for Monday
+- **GIVEN** somebody started the job on a Saturday, and it paid a café
+- **WHEN** the café earns £5 on Sunday, and the job runs on Monday
+- **THEN** the café gets the £5 on Monday, as its own page says
 
 ### Requirement: Nobody is paid on a guess
 
@@ -163,9 +164,14 @@ The job SHALL end well where there is no way to the bank, as in development. It 
 
 ### Requirement: The ledger hears what lies at the bank
 
-At the end of each run the job SHALL ask the bank how much lies there, and tell the ledger, so that somebody can compare the two.
+At the end of each run the job SHALL ask the bank how much lies there, and tell the ledger, with the moment at which the bank said it, so that somebody can compare the two.
 
 #### Scenario: The figure of the day
 
 - **WHEN** the job runs, also on a day on which nobody has to be paid
-- **THEN** the ledger has the figure of the bank for that day
+- **THEN** the ledger has the figure of the bank for that day, and when the bank said it
+
+#### Scenario: The bank names no moment
+
+- **WHEN** the bank gives its figure without a moment that we can read
+- **THEN** the ledger gets the figure without one, and the run ends well

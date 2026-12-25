@@ -14,7 +14,7 @@ The first page SHALL say in one sentence how much went out today and to how many
 
 - **GIVEN** the job has paid two businesses, and a third has too little for a payout
 - **WHEN** Chloe opens the desk
-- **THEN** she reads the sum, both payouts, that one business waits because it has less than £1, and her own name
+- **THEN** they read the sum, both payouts, that one business waits because it has less than £1, and their own name
 
 #### Scenario: Before the first run of the day
 
@@ -50,12 +50,28 @@ For everything that did not go out the desk SHALL say what it is, why, and what 
 
 - **GIVEN** the bank refused a file, and the next run paid everybody in a new one
 - **WHEN** Chloe opens the desk
-- **THEN** she reads that everybody was paid, so that nobody pays them once more by hand
+- **THEN** they read that everybody was paid, so that nobody pays them once more by hand
 
 #### Scenario: The bank has it, the ledger does not
 
 - **WHEN** the bank has taken the file, and the ledger did not answer
 - **THEN** the page says that the money is out, and that the ledger hears of it in the next run
+
+### Requirement: A trouble ends when it is over
+
+The desk SHALL stop speaking of a run that did not finish as soon as another one has done its work. So each day says in the end what became of its payouts.
+
+#### Scenario: The file went out a day later
+
+- **GIVEN** the bank was silent on one day, and took the file on a later one
+- **WHEN** Chloe opens the first of the two days
+- **THEN** they read that everybody was paid, and on which day the bank took the file
+
+#### Scenario: One of two runs stopped
+
+- **GIVEN** of two runs at the same moment one paid everybody, and the other stopped for that reason
+- **WHEN** Chloe opens the desk
+- **THEN** it says that everything is done, and does not ask for another run
 
 ### Requirement: The file, letter for letter
 
@@ -64,7 +80,7 @@ Chloe SHALL get each file as the bank got it.
 #### Scenario: Chloe wants the file
 
 - **WHEN** Chloe presses "Download the file"
-- **THEN** she gets the same letters that the bank read, under the same name
+- **THEN** they get the same letters that the bank read, under the same name
 
 ### Requirement: Earlier days stay
 
@@ -73,7 +89,7 @@ Each day SHALL have a page of its own.
 #### Scenario: Chloe looks at another day
 
 - **WHEN** Chloe opens a day of last week from the list
-- **THEN** she sees that day as it was
+- **THEN** they see that day as it was
 - **AND** a day that does not exist gets a page with the way back to today
 
 ### Requirement: Only for whoever is signed in

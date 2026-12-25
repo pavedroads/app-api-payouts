@@ -18,6 +18,9 @@ Nobody loses money while you read this. What could not go out waits, and the nex
    | `The bank did not say how much lies there.` | Every payout is out. Only the figure for the ledger is missing | Start the job again later |
    | `There is no way to the bank from here` | You look at development | Nothing |
    | `Something went wrong that nobody thought of.` | A mistake in our code. The line `failed` in `pave app logs payouts` names the file and the line of the code | Go back, if there was a release: `pave release rollback payouts --reason "what you saw"` |
+   | No page at all, only `Something that we need gives no answer right now` | The database is away. No money moves, and nothing is lost | `pave app status payouts` shows it. After ten minutes call Platform |
+   | `We can't say what we owe a business: …` in the lines | The ledger does not answer `api`. merchant-app counts by itself then, and says that it is before our fee. The payouts go out all the same | Nothing, if it is over soon. Else call the team that has `ledger` |
+   | `a call failed` in the lines, with `at` | A mistake in the desk or in what merchant-app reads. `at` names the file and the line. The payouts go out all the same | Go back, if it is new. Else it can wait until the morning |
 
 2. **Start the job again.** It is safe at any hour, and as often as you like:
 

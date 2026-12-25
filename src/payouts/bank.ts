@@ -1,6 +1,7 @@
 // The bank is another company. It hears only the words that Security agreed to: business-name, account, amount.
 import { call } from '../platform/calls.ts'
 import { setting } from '../platform/settings.ts'
+import { momentIn } from './day.ts'
 import { NoBank, NotLetIn, patiently, Trouble } from './trouble.ts'
 
 /** Answers that surely mean: we did not take it. After any other one the file may lie there, so we never make a new one. */
@@ -12,11 +13,11 @@ export async function send(name: string, text: string): Promise<{ taken?: number
   return { taken: status < 300 ? body?.taken : undefined, isNo: CLEAR_NO.includes(status), words: body?.message ?? `The bank answered ${status}` }
 }
 
-/** What lies at the bank for our customers now, in pence. */
-export async function balance(): Promise<number> {
+/** What lies at the bank for our customers, in pence, and when it said so. */
+export async function balance(): Promise<{ balance: number; at?: string }> {
   const { status, body } = await patiently('The bank', () => ask('GET /balance'))
   if (status !== 200 || !Number.isSafeInteger(body?.balance)) throw new Trouble('The bank did not say how much lies there.', body?.message)
-  return body.balance
+  return { balance: body.balance, at: momentIn(body.at) }
 }
 
 async function ask(what: string, more: { body?: unknown; key?: string } = {}) {

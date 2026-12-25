@@ -4,6 +4,7 @@
     {"business": "biz_flowershop000002", "owed": 98000, "currency": "GBP"},
     {"business": "biz_bakery0000000003", "owed": 45, "currency": "GBP"}
   ]}}},
+  {"method": "GET", "path": "/balances/{business}", "answer": {"status": 200, "body": {"business": "biz_cornercafe000001", "owed": 4120, "currency": "GBP"}}},
   {"method": "POST", "path": "/entries", "answer": {"status": 201, "body": {}}},
   {"method": "POST", "path": "/bank-figures", "answer": {"status": 201, "body": {}}}
 ]

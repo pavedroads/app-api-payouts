@@ -8,7 +8,10 @@ export type SeenFile = {
   paidLater: boolean                          // everybody in it stands in a later file that the bank has
 }
 export type SeenPayout = { payout: string; business: string; amount: number; name: string; state: 'sent' | 'waits' | 'refused' }
-export type SeenRun = { startedAt: Date; endedAt: Date | null; tooSmall: number | null; trouble: string | null }
+export type SeenRun = {
+  startedAt: Date; endedAt: Date | null; tooSmall: number | null; trouble: string | null
+  madeGood: boolean                           // another run has ended well since. Each one goes on from where the others stopped
+}
 export type SeenDay = { day: string; count: number; sum: number; waits: boolean }
 
 const FILES = `
@@ -32,7 +35,8 @@ export const payoutsOf = async (day: string): Promise<SeenPayout[]> => (await qu
 
 /** The last run of one day, or the last one of all. */
 export const lastRun = async (day?: string): Promise<SeenRun | undefined> => (await query(`
-  select started_at as "startedAt", ended_at as "endedAt", too_small as "tooSmall", trouble
+  select started_at as "startedAt", ended_at as "endedAt", too_small as "tooSmall", trouble,
+    exists (select from runs others where others.ended_at > runs.started_at and others.trouble is null) as "madeGood"
   from runs where day = coalesce($1, day) order by run desc limit 1`, [day]))[0] as SeenRun | undefined
 
 export const daysBefore = async (day: string): Promise<SeenDay[]> => numbers(await query(`

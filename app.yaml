@@ -10,6 +10,7 @@ components:
     type: api
     openTo:
       merchant-app: [read]
+    calls: [ledger]
     uses: [db]
   desk:
     type: web

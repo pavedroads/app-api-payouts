@@ -21,12 +21,12 @@ export const start = () => serve({
   'GET /style.css': { action: 'anybody', answer: () => ({ page: style, headers: { 'content-type': 'text/css; charset=utf-8' } }) }
 })
 
-/** The door of the platform lets only Settlement in, and says who it is. Without a name the call came another way, so it sees nothing. */
+/** The door of the platform lets only Settlement in, and says who it is. Without a name the call came another way, so it gets a page that says so, and sees nothing. */
 function forPeople(answer: (person: string, call: Call) => Promise<Answer>) {
   return {
     action: 'anybody',
     answer: async (call: Call): Promise<Answer> => {
-      const person = personOf(call.headers)
+      const person = personOf(call)
       return person ? answer(person, call) : { status: 401, page: nobodyPage() }
     }
   }

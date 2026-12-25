@@ -26,7 +26,7 @@ export async function startWorld(t: { after: (work: () => void) => void }) {
 
 class Ledger {
   entries = new Map<string, { text: string; lines: Line[] }>()
-  figures: { day: string; balance: number }[] = []
+  figures: { day: string; balance: number; at?: string }[] = []
   accidents: Accident[] = []
   forget() { this.entries.clear(); this.figures = []; this.accidents = [] }
 
@@ -44,6 +44,10 @@ class Ledger {
     if (method === 'GET' && path === '/balances') {
       const everybody = new Set([...this.entries.values()].flatMap(entry => entry.lines).map(line => line.account).filter(name => name.startsWith('biz_')))
       return { status: 200, body: { balances: [...everybody].map(business => ({ business, owed: this.owed(business), currency: 'GBP' })).filter(one => one.owed > 0) } }
+    }
+    if (method === 'GET' && path.startsWith('/balances/')) {
+      const business = path.split('/')[2]
+      return { status: 200, body: { business, owed: this.owed(business), currency: 'GBP' } }
     }
     if (method === 'POST' && path === '/entries') {
       const before = this.entries.get(body.entry)

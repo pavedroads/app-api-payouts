@@ -1,12 +1,8 @@
 // Days and times as people in London know them. The bank and the clock that starts the job use the same ones.
 const LONDON = 'Europe/London'
 
-/** The workday that a run pays for, such as 2026-12-28: today, or the next Monday when it is weekend. */
-export function payoutDay(now = Temporal.Now.instant()): string {
-  const today = now.toZonedDateTimeISO(LONDON).toPlainDate()
-  const weekend = today.dayOfWeek > 5
-  return today.add({ days: weekend ? 8 - today.dayOfWeek : 0 }).toString()
-}
+/** The day that a run pays for, such as 2026-12-28: today. A business is paid once a day, so a run by hand on a Saturday takes nothing away from Monday. */
+export const payoutDay = (now = Temporal.Now.instant()): string => now.toZonedDateTimeISO(LONDON).toPlainDate().toString()
 
 /** Is this a day as we write it: 2026-12-28, and not 2026-02-31? */
 export function isDay(text: string): boolean {
@@ -25,6 +21,21 @@ export const longDay = (day: string) => {
 
 /** A moment as "02:31", in London. */
 export const clock = (moment: Date) => moment.toLocaleTimeString('en-GB', { timeZone: LONDON, hour: '2-digit', minute: '2-digit' })
+
+/** The same behind a day: "at 02:31", or "on Tuesday, 29 December 2026, at 02:31" when it was another day. */
+export const clockOn = (day: string, moment: Date) => {
+  const its = payoutDay(moment.toTemporalInstant())
+  return its === day ? `at ${clock(moment)}` : `on ${longDay(its)}, at ${clock(moment)}`
+}
+
+/** The moment that somebody else wrote. Nothing when we can't read it. */
+export function momentIn(text: unknown): string | undefined {
+  try {
+    return typeof text === 'string' ? Temporal.Instant.from(text).toString() : undefined
+  } catch {
+    return undefined
+  }
+}
 
 /** A moment as our calls write it: 2026-12-28T02:31:00Z. */
 export const utc = (moment: Date) => moment.toISOString().replace(/\.\d+Z$/, 'Z')
