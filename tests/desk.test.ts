@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { after, beforeEach, test } from 'node:test'
 import { startDatabase } from './database.ts'
+import { CALLER_KEYS, passOf } from './passes.ts'
 import { start } from './start.ts'
 import { startWorld } from './world.ts'
 
@@ -17,7 +18,7 @@ patience.pauses = []
 
 const CAFE = 'biz_cornercafe000001', FLOWERS = 'biz_flowershop000002', BAKERY = 'biz_bakery0000000003'
 const TODAY = payoutDay(), BEFORE = Temporal.PlainDate.from(TODAY).subtract({ days: 7 }).toString()
-const { address } = await start({ after } as Parameters<typeof start>[0], 'desk')
+const { address } = await start({ after } as Parameters<typeof start>[0], 'desk', { CALLER_KEYS })
 
 async function open(path = '/', person = 'chloe-dubois') {
   const answer = await fetch(address + path, { headers: person ? { 'x-pavedroads-person': person } : {} })
@@ -39,7 +40,7 @@ test('Chloe looks in the morning', async () => {
   await payOut(TODAY)
   const { status, page, words, headers } = await open()
   assert.equal(status, 200)
-  assert.match(page, /Signed in as Chloe Dubois, Settlement/)
+  assert.match(page, /Signed in as Chloe Dubois</, 'only the name: the door does not say which team somebody is in')
   assert.match(words, /£992\.30 went out to 2 businesses/)
   assert.match(words, /biz_flowershop000002 £980\.00 Paid out_[a-z0-9]{16}/)
   assert.match(words, /1 business: too little to pay out/)
@@ -137,4 +138,8 @@ test('Somebody comes another way', async () => {
     assert.match(page, /Nobody is signed in/)
     assert.ok(!page.includes(CAFE))
   }
+  // An app of ours that writes the name of a person into its call is still an app.
+  const answer = await fetch(address, { headers: { authorization: passOf('merchant-app'), 'x-pavedroads-person': 'chloe-dubois' } })
+  assert.equal(answer.status, 401)
+  assert.ok(!(await answer.text()).includes(CAFE))
 })

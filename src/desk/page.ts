@@ -63,7 +63,7 @@ const frame = (title: string, person: string | undefined, content: unknown): str
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><a href="/">Payouts</a>${person && html`<p>Signed in as ${fullName(person)}, Settlement</p>`}</header>
+<header><a href="/">Payouts</a>${person && html`<p>Signed in as ${fullName(person)}</p>`}</header>
 <main>${content}</main>
 <footer>All times are London time. The company, the businesses and the bank are invented.</footer>
 </body>
