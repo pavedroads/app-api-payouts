@@ -28,14 +28,15 @@ A payout SHALL start at £1. Below that the money waits until it is enough.
 - **THEN** only the flower shop is paid
 - **AND** the café is paid on the day on which it has £1 too
 
-### Requirement: The day is a workday in London
+### Requirement: The day is the day in London
 
-A payout SHALL count for the day in London on which it goes out, and at the weekend for the Monday after.
+A payout SHALL count for the day in London on which it goes out. The clock starts the job on workdays only, but somebody may start it by hand on any day.
 
 #### Scenario: Money of the weekend
 
-- **WHEN** somebody starts the job on a Saturday or a Sunday
-- **THEN** its payouts count for Monday
+- **GIVEN** somebody started the job on a Saturday, and it paid a café
+- **WHEN** the café earns £5 on Sunday, and the job runs on Monday
+- **THEN** the café gets the £5 on Monday, as its own page says
 
 ### Requirement: Nobody is paid on a guess
 

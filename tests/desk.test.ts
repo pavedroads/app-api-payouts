@@ -106,6 +106,35 @@ test('The bank has it, the ledger does not', async () => {
   assert.match((await open()).words, /£12\.30 went out to 1 business .* not in the ledger yet: 1 payout of .+ The ledger did not answer\. The next run tells the ledger/)
 })
 
+test('The file went out a day later', async () => {
+  ledger.owe(CAFE, 1230)
+  bank.accidents = [{ status: 503 }]
+  await assert.rejects(payOut(BEFORE))
+  assert.match((await open(`/days/${BEFORE}`)).words, /Nothing went out The run at \d\d:\d\d could not finish\. You read why below\./)
+
+  await payOut(TODAY)
+  const { words } = await open(`/days/${BEFORE}`)
+  assert.match(words, /£12\.30 went out to 1 business The bank has it, and the ledger knows every payout\./)
+  assert.match(words, /The bank took it on [A-Z][a-z]+, \d+ [A-Z][a-z]+ \d{4}, at \d\d:\d\d\..+ Nothing is left behind/)
+  assert.match((await open()).words, /Nobody had to be paid/)
+})
+
+test('One of two runs stopped', async () => {
+  ledger.owe(CAFE, 1230)
+  await payOut(TODAY)
+  const stopped = "insert into runs (day, started_at, ended_at, trouble) select $1, started_at, ended_at + interval '1 second', 'Another run made a file at the same moment.' from runs limit 1"
+  await query(stopped, [TODAY])
+  const { words } = await open()
+  assert.match(words, /The bank has it, and the ledger knows every payout\..+ Nothing is left behind/)
+  assert.doesNotMatch(words, /pave app start/)
+
+  // The same on a day without a payout. And a trouble that nobody has mended yet stays.
+  await query(stopped, [BEFORE])
+  assert.match((await open(`/days/${BEFORE}`)).words, /Nothing went out The run at \d\d:\d\d did not finish\. Another one did its work\./)
+  await query("insert into runs (day, started_at, ended_at, trouble) values ($1, now() + interval '1 minute', now() + interval '2 minutes', 'The ledger did not answer.')", [TODAY])
+  assert.match((await open()).words, /Not everything is done yet.+ did not finish The ledger did not answer\. The next run goes on from there\./)
+})
+
 test('Chloe wants the file', async () => {
   ledger.owe(CAFE, 1230)
   await payOut(TODAY)

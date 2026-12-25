@@ -56,11 +56,17 @@ test('Ninety-nine pence', async () => {
   assert.equal(bank.paid(CAFE), 100)
 })
 
-test('Money of the weekend', () => {
+test('Money of the weekend', async () => {
   const day = (moment: string) => payoutDay(Temporal.Instant.from(moment))
   assert.equal(day('2026-12-28T02:30:00Z'), MONDAY)
-  assert.deepEqual([day('2026-12-26T12:00:00Z'), day('2026-12-27T12:00:00Z')], [MONDAY, MONDAY])
   assert.equal(day('2026-07-13T23:30:00Z'), '2026-07-14', 'in London a summer day begins an hour earlier than in UTC')
+
+  ledger.owe(CAFE, 1230)
+  await payOut(day('2026-12-26T12:00:00Z'))
+  ledger.owe(CAFE, 500)
+  await payOut(MONDAY)
+  assert.equal(bank.paid(CAFE), 1730)
+  assert.deepEqual([...bank.taken.keys()], ['2026-12-26.json', '2026-12-28.json'])
 })
 
 test('The ledger says something strange', async () => {

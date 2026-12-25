@@ -16,14 +16,15 @@ const total = (files: SeenFile[], what: 'count' | 'sum') => files.reduce((sum, f
 
 /** The one sentence at the top of a day. */
 export function headline(files: SeenFile[], run: SeenRun | undefined): Headline {
-  const sent = files.filter(file => file.takenAt)
+  const sent = files.filter(file => file.takenAt), open = files.some(isOpen)
   if (sent.length > 0) {
     const title = `${pounds(total(sent, 'sum'))} went out to ${businesses(total(sent, 'count'))}`
-    if (!run?.trouble && !files.some(isOpen)) return { tone: 'good', title, text: 'The bank has it, and the ledger knows every payout.' }
+    if (!open && (!run?.trouble || run.madeGood)) return { tone: 'good', title, text: 'The bank has it, and the ledger knows every payout.' }
     return { tone: 'waits', title, text: 'Not everything is done yet. You read why below.' }
   }
   const title = 'Nothing has gone out yet'
   if (!run) return { tone: 'quiet', title, text: `The payouts go out ${schedule()}.` }
+  if (run.madeGood && !open && (run.trouble || !run.endedAt)) return { tone: 'quiet', title: 'Nothing went out', text: `The run at ${clock(run.startedAt)} did not finish. Another one did its work.` }
   if (!run.endedAt) return { tone: 'quiet', title, text: `A run began at ${clock(run.startedAt)}. It has not said yet how it ended.` }
   if (run.trouble) return { tone: 'bad', title: 'Nothing went out', text: `The run at ${clock(run.startedAt)} could not finish. You read why below.` }
   return { tone: 'quiet', title: 'Nobody had to be paid', text: `The run at ${clock(run.startedAt)} found nobody whom we owe £1 or more.` }
@@ -35,7 +36,7 @@ export function notOut(files: SeenFile[], run: SeenRun | undefined, older: SeenF
     ...older.map(file => about(file, latest?.trouble, ` (from ${longDay(file.day)})`)),
     ...files.filter(file => !isDone(file)).map(file => about(file, run?.trouble))
   ]
-  if (run?.trouble && out.length === 0) out.push({ what: `The run at ${clock(run.startedAt)} did not finish`, why: run.trouble, next: 'The next run goes on from there.', runHelps: true })
+  if (run?.trouble && !run.madeGood && out.length === 0) out.push({ what: `The run at ${clock(run.startedAt)} did not finish`, why: run.trouble, next: 'The next run goes on from there.', runHelps: true })
   if (run?.tooSmall) out.push({ what: `${businesses(run.tooSmall)}: too little to pay out`, why: 'A payout starts at £1.', next: 'The money waits until it is enough.', runHelps: false })
   return out
 }
