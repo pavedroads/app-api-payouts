@@ -32,7 +32,7 @@ The job may be switched off at any line, and two of them may run at once. Five t
 
 ## Try it
 
-You need Node 26, and Docker for the last two commands.
+You need Node 26. The last two commands also need Docker and [`pave`](https://github.com/pavedroads/pave/blob/main/docs/install.md).
 
 ```sh
 npm ci
