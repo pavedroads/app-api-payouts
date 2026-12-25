@@ -12,6 +12,8 @@ This code is yours. Read it, use it, change it when you have to. Newer starter c
 | `outbox.ts` | `sendLater`: a message that must not get lost |
 | `topic.ts` | `work`: taking messages. `publish`: sending one that may get lost |
 | `job.ts` | `run`: a job that ends well, or says that it did not |
+| `files.ts` | `putFile`: keeping a file in a resource of the type `files` |
+| `person.ts` | `personOf`: who is signed in, on a page for our own people |
 | `page.ts` | `html`: values in a page, made harmless |
 | `settings.ts` | `setting`: a setting or a secret from `app.yaml` |
 | `lines.ts` | `print`: one line for what happened. A field that is not on its list is hidden. The text of an error is hidden too, so give yours a `code` that helps at night |

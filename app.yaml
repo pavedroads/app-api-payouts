@@ -6,10 +6,28 @@ purpose: Pays each business on the next workday
 tier: critical
 data: confidential
 components:
-  job:
-    type: job
-    schedule: by hand
+  api:
+    type: api
+    openTo:
+      merchant-app: [read]
     uses: [db]
-    objectives: {within: 10 minutes}
+  desk:
+    type: web
+    openTo: [team/settlement]
+    uses: [db]
+  payout-file:
+    type: job
+    schedule: "30 2 * * 1-5"
+    calls: [ledger, partner/bank]
+    uses: [db, files]
+    secrets: [BANK_KEY]
+    objectives: {within: 45 minutes}
 resources:
-  db: {type: database, purpose: Which days are done, keep: 1 year}
+  db:
+    type: database
+    purpose: Remembers who was paid, and when
+    keep: 5 years
+  files:
+    type: files
+    purpose: Keeps each file we sent to the bank
+    keep: 5 years
