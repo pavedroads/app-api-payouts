@@ -6,7 +6,7 @@ It belongs to the team settlement. The company, the businesses, the bank and the
 
 ## What it does
 
-At 02:30 in London, from Monday to Friday, the job `payout-file`
+At 02:30 in London, from Monday to Friday, bank holidays included, the job `payout-file`
 
 1. ends what an earlier run could not end,
 2. asks `ledger` what we owe each business,

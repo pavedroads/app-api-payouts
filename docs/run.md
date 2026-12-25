@@ -21,7 +21,7 @@ A merge into `main` runs in development by itself, and then in staging. For prod
 |---|---|---|
 | development | Twice for each new version | There is none. The file waits, and the run says so and ends well |
 | staging | Twice for each new version | A pretend one. The second run has to change nothing |
-| production | At 02:30 in London, Monday to Friday | The bank |
+| production | At 02:30 in London, Monday to Friday, bank holidays included | The bank |
 
 | What you want to know | Where |
 |---|---|
@@ -35,7 +35,7 @@ A merge into `main` runs in development by itself, and then in staging. For prod
 pave app start payouts/payout-file --reason "the bank was silent at half past two"
 ```
 
-It is always safe. Whoever was paid today is not paid again, and what waits goes out first. On a Saturday or a Sunday its payouts count for Monday.
+It is always safe. Whoever was paid today is not paid again, and what waits goes out first. A payout counts for the day in London on which it goes out, so a run on a Saturday takes nothing away from Monday.
 
 ## How it starts and stops
 
