@@ -1,0 +1,4 @@
+[
+  {"method": "POST", "path": "/payout-files", "answer": {"status": 202, "body": {"taken": 2}}},
+  {"method": "GET", "path": "/balance", "answer": {"status": 200, "body": {"balance": 1250000, "currency": "GBP", "at": "2026-12-28T02:30:09Z"}}}
+]

@@ -1,0 +1,46 @@
+# api Specification
+
+## Purpose
+
+What payouts tells other apps. Today only merchant-app may ask, and it shows the answer to the business that is signed in there.
+
+## Requirements
+
+### Requirement: It says what was paid to a business
+
+`GET /payouts?business=…` SHALL give every payout to this business that the bank has, the newest first: its number, its day, the moment up to which the money counts, the amount in pence, the currency and the state `sent`.
+
+#### Scenario: Corner Café looks at its payouts
+
+- **GIVEN** Corner Café was paid on Monday and on Tuesday
+- **WHEN** merchant-app asks for its payouts
+- **THEN** it gets both, Tuesday first, and nothing of the flower shop
+
+### Requirement: It never says too much
+
+A payout SHALL only show when the bank has the file. Money that still waits is on its way, and nobody should read that it came.
+
+#### Scenario: A payout that the bank does not have yet
+
+- **GIVEN** the bank did not answer, so the file of a bakery waits
+- **WHEN** merchant-app asks for the payouts of the bakery
+- **THEN** the list is empty
+
+### Requirement: A question without a business gets a sentence back
+
+A question SHALL name one business. When it does not, the answer says how to ask.
+
+#### Scenario: A business that nobody knows
+
+- **WHEN** merchant-app asks for a business that was never paid
+- **THEN** the list is empty
+- **AND** when it names no business at all, or something that is no number of a business, the answer is 400 with a message and a page
+
+### Requirement: Only merchant-app may read
+
+Every other caller SHALL be refused, and the answer says which line in `app.yaml` would let them in.
+
+#### Scenario: Refunds is curious
+
+- **WHEN** refunds asks for the payouts of Corner Café, or somebody without a pass
+- **THEN** the answer is 403, and it holds no payout

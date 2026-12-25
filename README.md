@@ -1,62 +1,46 @@
 # payouts
 
-Pays each business on the next workday
+Pays each business on the next workday.
 
-It belongs to the team settlement. When it starts stands in [app.yaml](app.yaml), and what it promises stands in [openspec/](openspec/).
+It belongs to the team settlement. The company, the businesses, the bank and the money are invented. The code and the platform below it are real. Who may use it stands in [app.yaml](app.yaml), and what it promises stands in [openspec/](openspec/).
+
+## What it does
+
+At 02:30 in London, from Monday to Friday, the job `payout-file`
+
+1. ends what an earlier run could not end,
+2. asks `ledger` what we owe each business,
+3. writes down who is paid, and makes one file for the bank,
+4. keeps the file in `files`, and sends it to the bank,
+5. tells `ledger` about each payout, and how much lies at the bank now.
+
+| Component | What it is for | Code |
+|---|---|---|
+| `payout-file` | The job above | [src/payouts/](src/payouts/), and [run.ts](src/payouts/run.ts) first |
+| `api` | merchant-app shows a business what it was paid: `GET /payouts?business=biz_…` | [src/api.ts](src/api.ts) |
+| `desk` | The page for Settlement: what went out today, what did not, and why | [src/desk.ts](src/desk.ts), [src/desk/](src/desk/) |
+
+## Why nobody is paid twice
+
+The job may be switched off at any line, and two of them may run at once. Five things together keep the money right. Read them before you change `src/payouts/`.
+
+- **It is written down before it happens.** The file and its payouts stand in the database before the bank hears of them.
+- **The name of the file is its key at the bank.** So the bank takes `2026-12-28.json` once, however often we send it.
+- **Old files end first.** The ledger says that we owe a payout until it is booked there. So we ask what we owe only when the bank and the ledger know every older file.
+- **The database says no.** It takes one payout for a business and a day, and one file for each number. A second run can't write its own.
+- **Only a sure no frees the money.** When the bank refuses the first try, nobody was paid and the next run makes a new file. In every other case the bank may have it, and we wait until that is clear.
 
 ## Try it
 
-You need Node 26, and Docker for the last command.
+You need Node 26, and Docker for the last two commands.
 
 ```sh
 npm ci
 npm test
 pave app run
+pave app run --component payout-file
 ```
 
-The last command starts the app on your laptop, with a small database of its own, and runs the job once.
-
-## Your first change
-
-Let the job take away what is old. It takes ten minutes, and you see every part once.
-
-1. **Say what you want.** Add this to `openspec/specs/job/spec.md`:
-
-   ```md
-   ### Requirement: Old days go
-
-   It SHALL take away every day that is older than a year.
-
-   #### Scenario: Yuki looks for last year
-
-   - **GIVEN** a day that is two years old
-   - **WHEN** the job runs
-   - **THEN** that day is gone
-   ```
-2. **Write the test**, with the name of the scenario, in `tests/job.test.ts`:
-
-   ```ts
-   test('Yuki looks for last year', async () => {
-     await query("insert into days (day) values ('2024-01-01')")
-     await workOf('2026-12-26')
-     assert.deepEqual(await query("select day from days where day = '2024-01-01'"), [])
-   })
-   ```
-   `npm test` fails now. That is right.
-3. **Write the code** in `src/job.ts`, below the first `query`. It belongs to the same transaction:
-
-   ```ts
-   await query("delete from days where day < $1::date - interval '1 year'", [day])
-   ```
-4. **Send it.** Make a branch, push it, and open a pull request. In staging the platform runs the job twice. The second run must change nothing.
-
-## What next
-
-| You want | Do this |
-|---|---|
-| It starts by itself | `schedule: "30 2 * * 1-5"` in `app.yaml`: 02:30 from Monday to Friday, in London. The clock runs in production only |
-| It may take longer | `objectives: {within: 45 minutes}`. After that time your team hears of it |
-| Ask another app or a partner | `calls: [ledger]` in `app.yaml`, then `call('ledger', 'GET /balances', { within: 30_000 })` |
-| Start it by hand | `pave app start payouts/job` |
+The last one runs the job once on your laptop. Its ledger and its bank are played from [tests/stand-ins/](tests/stand-ins/), so no money moves and nothing leaves your laptop.
 
 How to run it: [docs/run.md](docs/run.md). When it fails: [docs/when-it-fails.md](docs/when-it-fails.md). What speaks with the platform: [src/platform/](src/platform/).
