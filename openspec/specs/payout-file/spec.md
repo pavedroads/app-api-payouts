@@ -30,7 +30,7 @@ A payout SHALL start at £1. Below that the money waits until it is enough.
 
 ### Requirement: The day is the day in London
 
-A payout SHALL count for the day in London on which it goes out. The clock starts the job on workdays only, but somebody may start it by hand on any day.
+A payout SHALL count for the day in London on which it goes out. The clock starts the job from Monday to Friday, bank holidays included, and somebody may start it by hand on any day.
 
 #### Scenario: Money of the weekend
 
