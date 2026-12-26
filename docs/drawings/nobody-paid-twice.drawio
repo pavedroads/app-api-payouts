@@ -1,0 +1,180 @@
+<mxfile host="app.diagrams.net" type="device">
+ <diagram id="nobody-paid-twice" name="Why nobody is paid twice">
+  <mxGraphModel dx="1200" dy="776" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="776" background="#FFFFFF" math="0" shadow="0">
+   <root>
+    <object label="" icons="Lucide, https://lucide.dev/license (ISC, Copyright (c) Lucide Icons and Contributors, and for some icons MIT, Copyright (c) 2013-present Cole Bemis)" id="0">
+     <mxCell />
+    </object>
+    <mxCell id="1" parent="0" />
+    <mxCell id="paper" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=none;locked=1;pointerEvents=0;" vertex="1" parent="1">
+     <mxGeometry x="0" y="0" width="1200" height="776" as="geometry" />
+    </mxCell>
+    <mxCell id="bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#278473;strokeColor=none;" vertex="1" parent="1">
+     <mxGeometry x="40" y="30" width="8" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="Why nobody is paid twice" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=30;fontColor=#172235;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="62" y="26" width="378.717" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="view" value="PRODUCT-API-PAYOUTS · THE WAY OF ONE RUN" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#6B7886;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="747.721" y="26" width="412.279" height="48" as="geometry" />
+    </mxCell>
+    <UserObject label="ONE RUN&amp;nbsp; &lt;span style=&quot;font-weight:normal;color:#3A6156&quot;&gt;of &lt;font face=&quot;Courier New&quot; style=&quot;font-size:15.64px&quot;&gt;payout-file&lt;/font&gt;&lt;/span&gt;" link="https://github.com/pavedroads/product-api-payouts/blob/main/src/payout-file.ts" id="run">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=16;html=1;whiteSpace=wrap;container=1;collapsible=0;recursiveResize=0;fillColor=#E7F4EF;strokeColor=#83B9A9;strokeWidth=2;align=left;verticalAlign=top;spacing=0;spacingLeft=46;spacingTop=7;spacingRight=10;fontFamily=Helvetica;fontSize=17;fontColor=#115E4F;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="146" width="300" height="520" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <mxCell id="run-icon" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQjdBNjQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgLz4gPHBhdGggZD0iTTEyIDZ2Nmw0IDIiIC8+PC9zdmc+;" vertex="1" parent="run">
+     <mxGeometry x="15" y="10" width="22" height="22" as="geometry" />
+    </mxCell>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;Finish old files&lt;/b&gt;&lt;br&gt;until the bank and the ledger know each one" link="https://github.com/pavedroads/product-api-payouts/blob/main/src/payouts/run.ts" id="older">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="run">
+      <mxGeometry x="16" y="46" width="268" height="86" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;Ask what we owe&lt;/b&gt;&lt;br&gt;the ledger says it" link="https://github.com/pavedroads/product-api-payouts/blob/main/src/payouts/ledger.ts" id="owe">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="run">
+      <mxGeometry x="16" y="165" width="268" height="86" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;Write it down&lt;/b&gt;&lt;br&gt;one payout for each business and day" link="https://github.com/pavedroads/product-api-payouts/blob/main/tables/0001-files-and-payouts.sql" id="write">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="run">
+      <mxGeometry x="16" y="284" width="268" height="86" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;Send the file&lt;/b&gt;&lt;br&gt;its name is its key, so it counts once" link="https://github.com/pavedroads/product-api-payouts/blob/main/src/payouts/bank.ts" id="send">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="run">
+      <mxGeometry x="16" y="403" width="268" height="86" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <mxCell id="says-bank" value="WHAT THE BANK SAYS" style="rounded=1;absoluteArcSize=1;arcSize=16;html=1;whiteSpace=wrap;container=1;collapsible=0;recursiveResize=0;fillColor=#F7F9FB;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=top;spacing=0;spacingLeft=46;spacingTop=7;spacingRight=10;fontFamily=Helvetica;fontSize=17;fontColor=#172235;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="440" y="146" width="300" height="520" as="geometry" />
+    </mxCell>
+    <mxCell id="says-bank-icon" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjYwNzAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTAgMTh2LTciIC8+IDxwYXRoIGQ9Ik0xMS4xMTkgMi4yMDVhMiAyIDAgMCAxIDEuNzYyIDBsNy44NCAzLjg0NkEuNS41IDAgMCAxIDIwLjUgN2gtMTdhLjUuNSAwIDAgMS0uMjItLjk0OXoiIC8+IDxwYXRoIGQ9Ik0xNCAxOHYtNyIgLz4gPHBhdGggZD0iTTE4IDE4di03IiAvPiA8cGF0aCBkPSJNMyAyMmgxOCIgLz4gPHBhdGggZD0iTTYgMTh2LTciIC8+PC9zdmc+;" vertex="1" parent="says-bank">
+     <mxGeometry x="15" y="10" width="22" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="unclear" value="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;No clear answer&lt;/b&gt;&lt;br&gt;the bank may have it, so we make no new one" style="shape=label;rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#8594A5;strokeWidth=2;dashed=1;dashPattern=8 6;align=left;verticalAlign=middle;spacing=10;spacingLeft=48;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjYwNzAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgLz4gPHBhdGggZD0iTTkgOS41YTMgMi41IDAgMCAxIDYgMGMwIDItMiAyLTMgMy41IiAvPiA8cGF0aCBkPSJNMTIgMTdoLjAxIiAvPjwvc3ZnPg==;imageWidth=30;imageHeight=30;imageAlign=left;imageVerticalAlign=middle;" vertex="1" parent="says-bank">
+     <mxGeometry x="16" y="46" width="268" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="no" value="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;A sure no&lt;/b&gt;&lt;br&gt;to the first try, so nobody was paid" style="shape=label;rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#8594A5;strokeWidth=2;dashed=1;dashPattern=8 6;align=left;verticalAlign=middle;spacing=10;spacingLeft=48;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjYwNzAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgLz4gPHBhdGggZD0ibTE1IDktNiA2IiAvPiA8cGF0aCBkPSJtOSA5IDYgNiIgLz48L3N2Zz4=;imageWidth=30;imageHeight=30;imageAlign=left;imageVerticalAlign=middle;" vertex="1" parent="says-bank">
+     <mxGeometry x="16" y="218" width="268" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="has" value="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;It has the file&lt;/b&gt;&lt;br&gt;with every payout in it" style="shape=label;rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#8594A5;strokeWidth=2;dashed=1;dashPattern=8 6;align=left;verticalAlign=middle;spacing=10;spacingLeft=48;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjYwNzAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgLz4gPHBhdGggZD0ibTE2IDktNS41IDUuNUw4IDEyIiAvPjwvc3ZnPg==;imageWidth=30;imageHeight=30;imageAlign=left;imageVerticalAlign=middle;" vertex="1" parent="says-bank">
+     <mxGeometry x="16" y="391" width="268" height="110" as="geometry" />
+    </mxCell>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#115E4F&quot;&gt;The next run&lt;/b&gt;&lt;br&gt;by the clock, or started by hand" link="https://github.com/pavedroads/product-api-payouts/blob/main/docs/run.md" id="next">
+     <mxCell style="shape=label;rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#E7F4EF;strokeColor=#83B9A9;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=48;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#3A6156;fontStyle=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQjdBNjQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgLz4gPHBhdGggZD0iTTEyIDZ2Nmw0IDIiIC8+PC9zdmc+;imageWidth=30;imageHeight=30;imageAlign=left;imageVerticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="940" y="192" width="220" height="282" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#172235&quot;&gt;Tell the ledger&lt;/b&gt;&lt;br&gt;in the same run: each payout is paid" link="https://github.com/pavedroads/product-api-payouts/blob/main/src/payouts/ledger.ts" id="tell">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+      <mxGeometry x="940" y="549" width="220" height="86" as="geometry" />
+     </mxCell>
+    </UserObject>
+    <mxCell id="older-to-owe" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="older" target="owe">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="owe-to-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="owe" target="write">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="write-to-send" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="write" target="send">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="send-to-has" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="send" target="has">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="send-to-no" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="send" target="no">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="390" y="592" />
+       <mxPoint x="390" y="419" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="send-to-unclear" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="send" target="unclear">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="390" y="592" />
+       <mxPoint x="390" y="247" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="has-to-tell" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="has" target="tell">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="no-to-next" value="makes a new file" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.804965;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="no" target="next">
+     <mxGeometry relative="1" as="geometry" x="-0.04" y="0">
+      <mxPoint x="0" y="0" as="offset" />
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="unclear-to-next" value="sends the same file" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#A87606;strokeWidth=4;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.195035;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="unclear" target="next">
+     <mxGeometry relative="1" as="geometry" x="-0.04" y="0">
+      <mxPoint x="0" y="0" as="offset" />
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="next-to-run" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="next" target="run">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="1050" y="112" />
+       <mxPoint x="190" y="112" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="older-n" value="1" style="ellipse;html=1;fillColor=#172235;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=17;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="older">
+     <mxGeometry x="245" y="-11" width="30" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="owe-n" value="2" style="ellipse;html=1;fillColor=#172235;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=17;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="owe">
+     <mxGeometry x="245" y="-11" width="30" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="write-n" value="3" style="ellipse;html=1;fillColor=#172235;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=17;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="write">
+     <mxGeometry x="245" y="-11" width="30" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="send-n" value="4" style="ellipse;html=1;fillColor=#172235;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=17;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="send">
+     <mxGeometry x="245" y="-11" width="30" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="tell-n" value="5" style="ellipse;html=1;fillColor=#172235;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=17;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="tell">
+     <mxGeometry x="197" y="-11" width="30" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="says" value="Only a sure no frees the money. Without a clear answer the same file goes again." style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=22;fontColor=#172235;fontStyle=2;" vertex="1" parent="1">
+     <mxGeometry x="40" y="694" width="1120" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="key-0" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#E7F4EF;strokeColor=#83B9A9;strokeWidth=2;" vertex="1" parent="1">
+     <mxGeometry x="100.865" y="738" width="20" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="key-0-says" value="A run of the job" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+     <mxGeometry x="130.865" y="736" width="120.363" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="key-1" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;" vertex="1" parent="1">
+     <mxGeometry x="273.229" y="738" width="20" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="key-1-says" value="A step of the job" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+     <mxGeometry x="303.229" y="736" width="127.924" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="key-2" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#8594A5;strokeWidth=2;dashed=1;dashPattern=4 3;" vertex="1" parent="1">
+     <mxGeometry x="453.152" y="738" width="20" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="key-2-says" value="Outside the company" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+     <mxGeometry x="483.152" y="736" width="166.648" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="key-3" value="" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeColor=#5B6B80;strokeWidth=2.5;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="671.801" y="747" as="sourcePoint" />
+      <mxPoint x="711.801" y="747" as="targetPoint" />
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="key-3-says" value="what comes next" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+     <mxGeometry x="719.801" y="736" width="133.561" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="key-4" value="" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeColor=#A87606;strokeWidth=3.5;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="875.361" y="747" as="sourcePoint" />
+      <mxPoint x="915.361" y="747" as="targetPoint" />
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="key-4-says" value="so nobody is paid twice" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=17;fontColor=#4A5868;fontStyle=0;" vertex="1" parent="1">
+     <mxGeometry x="923.361" y="736" width="181.773" height="22" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>

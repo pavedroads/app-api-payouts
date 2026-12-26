@@ -7,4 +7,5 @@
 - Leave alone: `.github/`, the first line of the `Dockerfile`, and each step in `tables/` that is already on `main`.
 - Never write a real name, an account or a secret into code, tests or lines. `print` drops every field that is not on its list. Don't widen the list on your own.
 - No new package without a good reason in the pull request. Versions are exact.
+- The drawings of the README lie in `docs/drawings/`. A change that makes one wrong mends its source and its picture too: [how](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).
 - Write short sentences and plain words. Say app, component, alarm.

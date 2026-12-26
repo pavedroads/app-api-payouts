@@ -2,7 +2,11 @@
 
 Pays each business on the next workday.
 
-It belongs to the team settlement. The company, the businesses, the bank and the money are invented. The code and the platform below it are real. Who may use it stands in [app.yaml](app.yaml), and what it promises stands in [openspec/](openspec/).
+It belongs to the team Settlement. The company, the businesses, the bank and the money are invented. The code and the platform below it are real. Who may use it stands in [app.yaml](app.yaml), and what it promises stands in [openspec/](openspec/).
+
+![From Monday to Friday at 02:30 the job payout-file asks the ledger what we owe, writes down who is paid, keeps the file and sends it to the bank, and tells the ledger what was paid. The other two components, api and desk, only look and never pay.](docs/drawings/payouts.png)
+
+*Its source is [payouts.drawio](docs/drawings/payouts.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
 
 ## What it does
 
@@ -21,6 +25,10 @@ At 02:30 in London, from Monday to Friday, bank holidays included, the job `payo
 | `desk` | The page for Settlement: what went out today, what did not, and why | [src/desk.ts](src/desk.ts), [src/desk/](src/desk/) |
 
 ## Why nobody is paid twice
+
+![One run finishes old files, asks what we owe, writes each payout down, sends one file to the bank, and tells the ledger when the bank has it. After a sure no the next run makes a new file. Without a clear answer it sends the same file again, so nobody is paid twice.](docs/drawings/nobody-paid-twice.png)
+
+*Its source is [nobody-paid-twice.drawio](docs/drawings/nobody-paid-twice.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
 
 The job may be switched off at any line, and two of them may run at once. Five things together keep the money right. Read them before you change `src/payouts/`.
 

@@ -3,8 +3,11 @@ schema: spec-driven
 context: |
   The app payouts of Paved Roads. Owner: settlement. app.yaml says what it is for and who may use it.
   Write plain, short English that somebody new understands.
+  docs/drawings/ holds the drawings of the README. Look at them first: they show what is here, and who calls whom.
 
 rules:
   specs:
     - One behaviour in each requirement, with a scenario that somebody else could play
     - A test in tests/ has the same name as the scenario, and plays it
+  tasks:
+    - A change that makes a drawing in docs/drawings/ wrong has a step that mends it, source and picture
